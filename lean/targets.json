@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-160225-BE13-PartitionGraphLayerSpectrumIsAnInterval",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "49eed2397c8307d568dd616e1817e7797b7bfcc2194d42183ae9ca8920fbda80",
+      "source": {
+        "revision": "1aa9a6b7db421945389bdbb32433fc93e9db7c97",
+        "path": "README.md",
+        "sha256": "6809306d5ad950bf69a011726a36abce878e9b5a5440573429d9733c3e22dcd7",
+        "authors": [
+          "Fedor B. Lyudogovskiy"
+        ],
+        "locator": "Simplex Layers and Phase Boundaries in the Partition Graph, first version. Section Eight, subsection Three, Problem Eight dot Three, on printed page twenty-one.",
+        "prior_credit": "Fedor B. Lyudogovskiy proposed the question and defined the realized layer spectrum. His Propositions Three dot Four and Three dot Five identify the endpoints and express the interval question as the realization of every intermediate integer."
+      },
+      "reading": {
+        "en": {
+          "statement": "For a partition $\\lambda\\vdash n$, let $\\dim_{\\mathrm{loc}}(\\lambda)$ be the maximum number of vertices in a clique of $G_n$ containing $\\lambda$, minus one. Equivalently, this is the maximum dimension of a simplex of the clique complex of $G_n$ containing $\\lambda$. For each nonnegative integer $r$, define the layer $L_r(n)=\\{\\lambda\\vdash n:\\dim_{\\mathrm{loc}}(\\lambda)=r\\}$ and the realized layer spectrum $\\operatorname{Spec}_{\\Delta}(n)=\\{r\\in\\mathbb{Z}_{\\ge 0}:L_r(n)\\ne\\varnothing\\}$.\n\nDoes $\\operatorname{Spec}_{\\Delta}(n)$ form an interval of integers for every positive integer $n$? Equivalently, for every $n\\ge 1$ and all nonnegative integers $a\\le b\\le c$, if $a$ and $c$ belong to $\\operatorname{Spec}_{\\Delta}(n)$, must $b$ also belong to $\\operatorname{Spec}_{\\Delta}(n)$?",
+          "title": "Is the Local Simplex Dimension Spectrum of a Partition Graph an Interval?",
+          "value": "The question asks whether the simplex layers at a fixed partition size can omit an intermediate local dimension between two realized dimensions."
+        },
+        "zh": {
+          "statement": "对划分 $\\lambda\\vdash n$，令 $\\dim_{\\mathrm{loc}}(\\lambda)$ 为 $G_n$ 中包含 $\\lambda$ 的团的最大顶点数减一。等价地，它是 $G_n$ 的团复形中包含 $\\lambda$ 的单形的最大维数。对每个非负整数 $r$，定义单形层 $L_r(n)=\\{\\lambda\\vdash n:\\dim_{\\mathrm{loc}}(\\lambda)=r\\}$ 和已实现的层谱 $\\operatorname{Spec}_{\\Delta}(n)=\\{r\\in\\mathbb{Z}_{\\ge 0}:L_r(n)\\ne\\varnothing\\}$。\n\n对每个正整数 $n$，$\\operatorname{Spec}_{\\Delta}(n)$ 都是整数区间吗？等价地，对每个 $n\\ge 1$ 和任意非负整数 $a\\le b\\le c$，如果 $a$ 和 $c$ 都属于 $\\operatorname{Spec}_{\\Delta}(n)$，那么 $b$ 是否也必然属于 $\\operatorname{Spec}_{\\Delta}(n)$？",
+          "title": "划分图的局部单形维数谱总是整数区间吗？",
+          "value": "该问题考察固定划分规模下，两个已实现的局部单形维数之间是否可能缺少某个整数维数。"
+        }
+      }
+    }
+  }
 }
