@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "49eed2397c8307d568dd616e1817e7797b7bfcc2194d42183ae9ca8920fbda80",
-      "source": {
-        "revision": "1aa9a6b7db421945389bdbb32433fc93e9db7c97",
-        "path": "README.md",
-        "sha256": "6809306d5ad950bf69a011726a36abce878e9b5a5440573429d9733c3e22dcd7",
-        "authors": [
-          "Fedor B. Lyudogovskiy"
-        ],
-        "locator": "Simplex Layers and Phase Boundaries in the Partition Graph, first version. Section Eight, subsection Three, Problem Eight dot Three, on printed page twenty-one.",
-        "prior_credit": "Fedor B. Lyudogovskiy proposed the question and defined the realized layer spectrum. His Propositions Three dot Four and Three dot Five identify the endpoints and express the interval question as the realization of every intermediate integer."
-      },
       "reading": {
         "en": {
           "statement": "For a partition $\\lambda\\vdash n$, let $\\dim_{\\mathrm{loc}}(\\lambda)$ be the maximum number of vertices in a clique of $G_n$ containing $\\lambda$, minus one. Equivalently, this is the maximum dimension of a simplex of the clique complex of $G_n$ containing $\\lambda$. For each nonnegative integer $r$, define the layer $L_r(n)=\\{\\lambda\\vdash n:\\dim_{\\mathrm{loc}}(\\lambda)=r\\}$ and the realized layer spectrum $\\operatorname{Spec}_{\\Delta}(n)=\\{r\\in\\mathbb{Z}_{\\ge 0}:L_r(n)\\ne\\varnothing\\}$.\n\nDoes $\\operatorname{Spec}_{\\Delta}(n)$ form an interval of integers for every positive integer $n$? Equivalently, for every $n\\ge 1$ and all nonnegative integers $a\\le b\\le c$, if $a$ and $c$ belong to $\\operatorname{Spec}_{\\Delta}(n)$, must $b$ also belong to $\\operatorname{Spec}_{\\Delta}(n)$?",
@@ -35,7 +23,43 @@
           "title": "划分图的局部单形维数谱总是整数区间吗？",
           "value": "该问题考察固定划分规模下，两个已实现的局部单形维数之间是否可能缺少某个整数维数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n = 1 时唯一划分的单点团给出谱 {0}。n = 2 时两个顶点相邻，谱为 {1}。n = 0 由正性前提排除。a = b 或 b = c 时，目标成员关系已在端点前提中。",
+        "correspondence": {
+          "conclusion": "在同一个 Gₙ 中存在局部维数为 b 的划分。等价地，任一正整数 n 的实现谱在其最小值与最大值之间包含每个整数。原文第二问询问是否有缺口，冻结目标采用第一问的肯定方向。https://arxiv.org/pdf/2603.29988v1#page=7 https://arxiv.org/pdf/2603.29988v1#page=8 https://arxiv.org/pdf/2603.29988v1#page=21",
+          "correspondence": "Nat.Partition n 给出顶点。邻接的两个多重集等式分别记录转移前后的部件。幂集经 Pairwise 筛得全部团，按各顶点筛选后取团大小减一的有限最大值。Set.range 将非空层条件写成存在一个划分取该维数。末行正是固定 n 的谱对区间中间值封闭。",
+          "definitions": "§2.1 以 n 的整数划分为顶点，邻接由一次单位转移和重排给出，Kₙ 为 Gₙ 的团复形。§2.2 的局部单形维数为含指定顶点的单形最大维数，等于含该顶点的最大团的顶点数减一。§2.5 定义维数等于 r 的层及由非空层索引组成的谱。https://arxiv.org/pdf/2603.29988v1#page=4 https://arxiv.org/pdf/2603.29988v1#page=5",
+          "hypotheses": "对所有正整数 n 使用同一个构造。固定 n 后，区间测试取任意三个非负整数 a、b、c，要求 a ≤ b ≤ c，且 a、c 均在该固定 n 的谱内。邻接的定义要求两个划分不同。https://arxiv.org/pdf/2603.29988v1#page=4 https://arxiv.org/pdf/2603.29988v1#page=21",
+          "reviewer": "site-review-HRByJNXRX5Z3ZacCVRui-HZkLkH1rBFoQmYOzzjmUco",
+          "scope": "审查覆盖冻结 README、Target、实施请求、登记管理快照和第一版论文中的 Problem 8.3。证明相关判断采用原文和前次核对回执的静态数学核对。原文相邻编号 Problem 8.4 的跳幅结果按其独立题号归属。",
+          "source_statement": "Fedor B. Lyudogovskiy，《Simplex Layers and Phase Boundaries in the Partition Graph》，arXiv:2603.29988v1，2026 年 3 月 31 日，§8.3 Problem 8.3，印刷页和 PDF 页均为 21。原问是 “Does the realized layer spectrum Spec_Δ(n) always form an interval? Equivalently, can there be gaps between realized layer values for a fixed n?”，其中谱的数学排版转写为行内文字。https://arxiv.org/pdf/2603.29988v1#page=21"
+        },
+        "dependencies": "冻结文件导入 Mathlib。陈述使用 Nat.Partition、Multiset、Finset.powerset、Set.Pairwise、Finset.sup 和 Set.range。证明层面的原文容量公式见定理 2.1，本目标直接用团枚举定义局部维数。https://arxiv.org/pdf/2603.29988v1#page=5",
+        "domains": "n 遍历正整数，顶点为总和 n 的正整数部件多重集。转移中的零表示空受体或耗尽后的供体。局部维数、层号和区间测试的三个参数都取非负整数。",
+        "evidence": {
+          "audit_sha256": "500d1ae7014c985400206fc0862af5e1272b8a9b4b2e2c90c32b99dbb0461706",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6ced9d37ae8277e6f58f9c1442eadd163f377b207edc38562ef660ea28f2fdc4"
+        },
+        "nonvacuity": "每个正整数 n 都有单部件划分 (n)，每个顶点都有包含自身的单点团，故谱为非空有限集。论文表 1 在 n = 7 给出局部维数分别为 1、2、3 的划分 (7)、(6,1)、(4,2,1)，可取这三值作严格中间值的实例。https://arxiv.org/pdf/2603.29988v1#page=11",
+        "preparer": "site-publication-1aa9a6b7db421945389bdbb32433fc93e9db7c97",
+        "reviewer": "site-review-HRByJNXRX5Z3ZacCVRui-HZkLkH1rBFoQmYOzzjmUco",
+        "source_sha256": "6809306d5ad950bf69a011726a36abce878e9b5a5440573429d9733c3e22dcd7",
+        "target_digest": "49eed2397c8307d568dd616e1817e7797b7bfcc2194d42183ae9ca8920fbda80"
+      },
+      "source": {
+        "authors": [
+          "Fedor B. Lyudogovskiy"
+        ],
+        "locator": "Simplex Layers and Phase Boundaries in the Partition Graph, first version. Section Eight, subsection Three, Problem Eight dot Three, on printed page twenty-one.",
+        "path": "README.md",
+        "prior_credit": "Fedor B. Lyudogovskiy proposed the question and defined the realized layer spectrum. His Propositions Three dot Four and Three dot Five identify the endpoints and express the interval question as the realization of every intermediate integer.",
+        "revision": "1aa9a6b7db421945389bdbb32433fc93e9db7c97",
+        "sha256": "6809306d5ad950bf69a011726a36abce878e9b5a5440573429d9733c3e22dcd7"
+      },
+      "state": "ready",
+      "target_digest": "49eed2397c8307d568dd616e1817e7797b7bfcc2194d42183ae9ca8920fbda80"
     }
   }
 }
