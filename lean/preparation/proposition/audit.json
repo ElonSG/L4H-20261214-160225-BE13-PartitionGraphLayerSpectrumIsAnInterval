@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n = 1 启动命题并有唯一划分 (1)。n = 0 时正性前提不成立。",
+      "clause": "positive-size-and-vertices",
+      "conclusion": "对任意正整数 n，图的顶点恰为 n 的划分。后续各维数与谱量词在同一个顶点类型上解释。",
+      "definitions": "Nat.Partition n 的 parts 是总和为 n 的正整数多重集。相同部件的重复次数保留，排列顺序由多重集忽略。",
+      "dependencies": "用 Mathlib 的 Nat.Partition 与其有限类型结构为后续 Finset.univ 提供顶点枚举。",
+      "hypotheses": "在自然数域，0 < n 等价于 n ≥ 1。该假设与 §2.1 给出的范围相同。",
+      "nonvacuity": "每个 n ≥ 1 都有划分 (n)，重复部件的划分 (1,…,1) 也在域中。",
+      "quantifiers": "最外层全称量化 n : ℕ，证明义务由 0 < n 触发。后续所有 Nat.Partition n 均绑定这个 n。",
+      "scope_and_credit": "冻结 README 第 15 行首句和 Target 第 5 至 7 行逐字命中。定义及正整数范围见 Lyudogovskiy §2.1。https://arxiv.org/pdf/2603.29988v1#page=4",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "b = 0 时新增一个长度为 1 的部件，a = 0 时删去耗尽的供体。若转移并重排得到同一划分，p ≠ q 排除了自环。",
+      "clause": "unit-transfer",
+      "conclusion": "若有合法转移，取供体的新长度、受体的旧长度和未参与部件为见证。反向由第一式取供体与受体，执行转移后第二式给出 q。取反向见证 a′ = b、b′ = a，并用多重集加法交换律，两端交换后仍满足等式，故该关系表示无向邻接。",
+      "definitions": "供体从 a+1 减为 a，受体从 b 增为 b+1。part 把 0 解释为空多重集，把正整数解释为单元素多重集。加法保留每个长度的重数，实现重排后的等式。",
+      "dependencies": "依赖 Nat.Partition.parts 和 Multiset 的重数、空集、单元素及加法。原文 §2.3 的可加角与可删角也体现新末行与删末行的情形。",
+      "hypotheses": "当 b > 0 时，第一式必须同时给出一个 a+1 和一个 b 的部件出现位置。即使长度相同也要有两个出现位置。第一式之外的所有部件保留在 remaining。",
+      "nonvacuity": "n = 2 时 (2) 与 (1,1) 相邻，见证为 a = 1、b = 0、remaining 为空，逆向对应删除长度为 1 的供体。",
+      "quantifiers": "给定同一 n 的 p、q，要求 p ≠ q，并存在自然数 a、b 与共同的剩余部件多重集满足两式。",
+      "scope_and_credit": "冻结 README 第 15 行后两句和 Target 第 6 至 10 行逐字命中。一次单位转移并重排来自 Lyudogovskiy §2.1，第 11 页表 1 的 n = 2 数据也与拆出单位部件的边相符。https://arxiv.org/pdf/2603.29988v1#page=4 https://arxiv.org/pdf/2603.29988v1#page=11",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空集的两两条件成立，但含 p 的筛选必排除空集。单点团的两两条件也成立，且在指定其唯一顶点时保留。",
+      "clause": "clique-complex",
+      "conclusion": "完整幂集筛出所有团，包括可扩张的团，随后再筛出含指定顶点的候选。原文按含该顶点的全部单形取最大维数，因此这套枚举覆盖原定义。",
+      "definitions": "团是有限顶点集，其中任意两个不同顶点邻接。其顶点集就是团复形中一个单形的顶点集。Finset 成员关系直接表达顶点属于该单形。",
+      "dependencies": "用 Nat.Partition n 的全体有限顶点、Finset.powerset、Finset.filter 和 Set.Pairwise。",
+      "hypotheses": "所有顶点在 Finset.univ 中。单位转移关系由反向见证可知对称，故 Pairwise 的有序取法与无向图的团条件等价。",
+      "nonvacuity": "n = 4 时 (3,1)、(2,2)、(2,1,1) 任意两者都可一步互达，故这三个顶点作为一个团进入枚举。",
+      "quantifiers": "幂集遍历固定 n 顶点集的每个子集。Pairwise 要求每个子集内任意两个不同顶点相邻。按 p 筛选时保留所有且仅保留含 p 的团。",
+      "scope_and_credit": "冻结 README 第 5 行的含顶点团片段和 Target 第 11 至 15 行逐字命中。定义来自 Lyudogovskiy §2.1 的 Kₙ = Cl(Gₙ) 及 §2.2 的含顶点条件。https://arxiv.org/pdf/2603.29988v1#page=4",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "孤立顶点仅属于自身的单点团，维数为 0。正规模中的 n = 1 实现这个边界。",
+      "clause": "local-simplex-dimension",
+      "conclusion": "若最大候选团的基数为 m，则每个候选团的维数至多 m − 1，且这个最大团达到 m − 1。因此先逐团减一再取最大与先取最大团基数再减一等价。",
+      "definitions": "非空团 s 的单形维数是 s.card − 1。Finset.sup 在 ℕ 上给出这些维数的最大值。",
+      "dependencies": "用有限自然数上确界在候选非空时为最大值，以及自然数在正基数上的减一单调性。定义直接对应 §2.2。",
+      "hypotheses": "含 p 的团 s 满足 s.card ≥ 1，故自然数减法 s.card − 1 与该单形维数一致。单点团 {p} 保证候选非空。",
+      "nonvacuity": "n = 2 的两个划分组成一条边，最大团基数为 2，给出维数 1。n = 4 的三顶点团给出维数至少 2。",
+      "quantifiers": "localDimension 对每个 p : Nat.Partition n 定义一次，取遍包含 p 的所有团 s。",
+      "scope_and_credit": "冻结 README 第 5 行前两句和 Target 第 14 至 15 行逐字命中。最大团基数减一是 Lyudogovskiy §2.2 的归一化。§2.4 另给出的容量公式在论文中归于早期工作。https://arxiv.org/pdf/2603.29988v1#page=4 https://arxiv.org/pdf/2603.29988v1#page=5",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "r = 0 的纤维在 n = 1 非空。未实现的较大 r 无原像，因而不在谱内。",
+      "clause": "realized-layer-spectrum",
+      "conclusion": "把谱写为像集与把谱写为所有非空纤维的索引等价。给定谱成员可取见证划分，给定非空层中的划分可反推谱成员。",
+      "definitions": "Lᵣ(n) 是局部维数等于 r 的纤维，层非空的存在见证正是谱成员关系的原像。",
+      "dependencies": "用 Set.range 的存在量词定义及有限集的像仍有限。",
+      "hypotheses": "这里 r 的自然数域对应原文的非负整数层号，维数等式两侧用同一归一化。",
+      "nonvacuity": "任意一个划分都给出一个谱成员，且 n = 7 的表 1 有三个不同维数。由于顶点集有限，谱也有限。",
+      "quantifiers": "给定 n，对任意 r ∈ ℕ，r 属于 Set.range localDimension 当且仅当存在 p : Nat.Partition n 使 localDimension p = r。",
+      "scope_and_credit": "冻结 README 第 5 行最后一句和 Target 第 16 行逐字命中。层与谱的两种集合定义见 Lyudogovskiy §2.5，例子见表 1。https://arxiv.org/pdf/2603.29988v1#page=5 https://arxiv.org/pdf/2603.29988v1#page=11",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "a = b 或 b = c 时可直接用对应的端点前提。n = 1 与 n = 2 给出单点谱。任意区间一旦含两个不同端点，便通过同一量词检验其间各整数。",
+      "clause": "interval-closure",
+      "conclusion": "b ∈ spectrum 展开为存在一个 n 的划分，局部维数恰为 b。这是原题第一问的肯定命题。原题第二问所问的缺口对应其否定，即某个固定 n 有两个已实现的端点和一个未实现的严格中间值。",
+      "definitions": "令 δ、Δ 分别为这个非空有限谱的最小值与最大值。任意端点间封闭蕴含 δ 至 Δ 的每个整数均在谱内，只需取 a = δ、c = Δ。反向若谱等于该整数区间，则任意已实现 a、c 之间的 b 也落在 δ 至 Δ 内。",
+      "dependencies": "原问的等价性用命题 3.4 的端点达到、命题 3.5 的区间包含及自然数的线序。前次固定核对回执的谱公式可独立复核如下。以 u 表示不同正行长数，Tᵣ = r(r+1)/2。单位转移的共同前驱由移除供体的一格得到，再分别把这一格加回供体或加给受体。对排序后的杨图，从某一长度减一格选在该长度的最后一行，增加一格选在相应长度的第一行，空受体对应新增末行。两端不同，故是同一前驱加不同的格，交为该前驱，并给出一格后继。反向，同一前驱的两个不同可加角位于不同的行，移走第一个角并加上第二个角即为一次单位转移。固定团中的一条边，记其两端的交并为 I、U。共同邻点或含 I，或含于 U。除两端外，前一类的图含有一个 U 外的格，后一类的图少一个 I 中的格，两类交集只有 n−2 格，不能同时在团中。因此含给定顶点的最大团维数是所有一格前驱的 u 和所有一格后继的 u−1 的最大值，分别来自可加角数减一和可删角数减一。若 d ≥ r ≥ 1，必有 n−1 ≥ Tᵣ 或 n+1 ≥ Tᵣ₊₁，两种情形都给出 n ≥ Tᵣ+1。反向当 n ≥ Tᵣ+1 时，划分 (n−Tᵣ₋₁,r−1,…,1) 有 r 个互异长度。最长行删一格仍保留 r 个，任何前驱至多保留 r 个，任何后继至多有 r+1 个，故其维数恰为 r。n ≥ 2 的每个划分有邻点，多部件时可从最短部件向最长部件转移一单位，单部件时可拆出一个 1。于是 n ≥ 2 的谱恰由满足 r ≥ 1 且 Tᵣ+1 ≤ n 的整数构成，结合 n = 1 的谱 {0} 可直接核对区间性。这段推导的出处为前次核对回执中的独立数学论证。",
+      "hypotheses": "a ≤ b 与 b ≤ c 保留所有端点相等情形。只有 a、c 的谱成员性是前提，对 b 的层要求由结论给出。",
+      "nonvacuity": "在 n = 7 时，表 1 的 (7) 与 (4,2,1) 给出端点 1 与 3，(6,1) 实现严格中间值 2。https://arxiv.org/pdf/2603.29988v1#page=11",
+      "quantifiers": "外层 n 已固定且为任意正整数。内层 a、b、c 独立遍历 ℕ，两个端点成员关系和待证明的中间成员关系使用同一个 spectrum。",
+      "scope_and_credit": "冻结 README 第 7 行和 Target 第 17 行逐字命中，外层正整数范围见 Target 第 5 行。Lyudogovskiy 提出 Problem 8.3，并在命题 3.4 至 3.5 给出端点和区间取等条件。前次核对回执的谱公式是非形式化推导。https://arxiv.org/pdf/2603.29988v1#page=7 https://arxiv.org/pdf/2603.29988v1#page=8 https://arxiv.org/pdf/2603.29988v1#page=21",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6ced9d37ae8277e6f58f9c1442eadd163f377b207edc38562ef660ea28f2fdc4",
+  "repository": "lean4human/L4H-20261214-160225-BE13-PartitionGraphLayerSpectrumIsAnInterval",
+  "reviewer_operation": "site-review-HRByJNXRX5Z3ZacCVRui-HZkLkH1rBFoQmYOzzjmUco",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "管理详情与冻结审查回执共同定位永久题号 L4H-20261214-160225-BE13-PartitionGraphLayerSpectrumIsAnInterval、修订 1、提交 1aa9a6b7db421945389bdbb32433fc93e9db7c97。README 第 1、5 至 7、11、15 行的标题、题面、来源和假设与实施请求及登记正文逐字一致。中英文登记文本与实施请求一致，登记另加了学科元数据。冻结 Target、实施 Target、实施请求和登记中解码后的 Lean 文本逐字节一致，含末尾换行。Target 的 SHA-256 等于 review-context.json 的 targetDigest。冻结 README 的 SHA-256 为 6809306d5ad950bf69a011726a36abce878e9b5a5440573429d9733c3e22dcd7。https://github.com/lean4human/L4H-20261214-160225-BE13-PartitionGraphLayerSpectrumIsAnInterval/blob/1aa9a6b7db421945389bdbb32433fc93e9db7c97/README.md https://github.com/lean4human/L4H-20261214-160225-BE13-PartitionGraphLayerSpectrumIsAnInterval/blob/1aa9a6b7db421945389bdbb32433fc93e9db7c97/lean/targets/proposition/Target.lean\n\n原始 PDF 的 SHA-256 e87a4033b010fba47ecf8f82f740d242c5d58c0ee1006e820b679f3bf4941475 同时匹配 3344 号来源坐标和原论文档案坐标。由原 PDF 生成的布局文本与随附全文逐字节一致。封面署名 Fedor B. Lyudogovskiy，版本标为 arXiv:2603.29988v1，日期为 2026 年 3 月 31 日，与登记作者、原题提出者和 open-as-of 日期相符。原文第 21 页 §8.3 Problem 8.3 的两句分别询问谱是否总为区间、固定 n 时能否有缺口。§2.1 的 n ≥ 1 补全第一句的范围，§2.2 和 §2.5 补全单形维数与实现谱。命题 3.4 确认最小和最大维数都实现，命题 3.5 证明谱包含于它们确定的整数区间，并把等号条件写成每个中间整数的实现。冻结陈述把等号是否总成立落实为任意已实现端点之间的封闭性，涵盖原问全部规模及维数。https://arxiv.org/pdf/2603.29988v1#page=1 https://arxiv.org/pdf/2603.29988v1#page=4 https://arxiv.org/pdf/2603.29988v1#page=5 https://arxiv.org/pdf/2603.29988v1#page=7 https://arxiv.org/pdf/2603.29988v1#page=8 https://arxiv.org/pdf/2603.29988v1#page=21\n\n登记引用一定位原题和第一版提出时间，引用二定位图、维数、层及谱的定义，引用三定位端点和区间取等条件。上述陈述及 Problem 8.3 的提出均归于 Lyudogovskiy。原文定理 2.1 明记容量公式取自早期论文 Local Morphology of the Partition Graph 的命题 5.4。冻结 Target 直接使用团的定义。旧题 L4H-20261208-120148-495D-LyudogovskiyPartitionGraphDimensionJump 对应同页 Problem 8.4，Trureturing 的固定声明和旧题采纳记录给出边跳幅的锐界 2。跳幅为 2 时可以跨过一个整数，故这条界限本身不足以证明无缺口。3344 号实施件提供原题的 Target 与出版请求，随附清单未列本题的 Solution.lean。前次核对回执的 new_closed_targets 记录了本题谱公式的非形式化推导，现审核在区间条目复核该推导。对本题的 supported 指原题、冻结声明和归功的静态对应。https://arxiv.org/pdf/2603.29988v1#page=5 https://arxiv.org/pdf/2603.29988v1#page=21 https://github.com/the-omega-institute/trureturing/blob/319003fd4fb142c40fd66dcc33ac1295944461b1/D5/S3/Combinatorics/Partitions/LyudogovskiyDimensionJump.lean#L752\n\n格式对照引用样例指向的 source-batch-submit-2013/daugherty-conjecture-6-2。该目录的 response.json 返回 HTTP 200，after.json 记录 submitted 及管理修订从 1 到 2，来源提交与目标摘要相同。disclosure.json 记录 accepted，去掉 agentDisclosure 后按字典序和紧凑 UTF-8 JSON 重算 request.json 的 SHA-256，得 315e6207c6f9007c65900b42a7ed421fe0b8058528718f75389f63854738e383，与接收回执一致。本件对照该接收请求和 ProblemReviewInput 核对 proposal 与 audit 的字段。双语 reading 各有三项纯文字。每个条款的 README 和 Target 片段均作逐字检验，与 audit 中同 id 的 matches 说明一一对应。外层 agentDisclosure 沿用参考件的披露格式。",
+  "source_digest": "6809306d5ad950bf69a011726a36abce878e9b5a5440573429d9733c3e22dcd7",
+  "target_id": "proposition"
+}
